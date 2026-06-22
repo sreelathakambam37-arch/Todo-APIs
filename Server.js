@@ -16,7 +16,7 @@ app.post('/add_todo', async (req,res)=>{
     try{
         const newData = new TodoSchema({title,description});
         await newData.save();
-        return res.json({message: "Task send successfully"});
+        return res.json({message: "Task created successfully"});
     }    
     catch(err){
         console.log(err.message);
@@ -26,8 +26,9 @@ app.post('/add_todo', async (req,res)=>{
 app.put('/update/:id', async (req,res)=>{
     const {title} = req.body;
     const {description}  = req.body;
+    const {completed} =req.body;
     try{
-        await TodoSchema.findByIdAndUpdate(req.params.id, {title,description},{returnDocument: "after"});
+        await TodoSchema.findByIdAndUpdate(req.params.id, {title,description,completed},{returnDocument: "after"});
         return res.json({message: "Task updated successfully"});
     }
     catch(err){
